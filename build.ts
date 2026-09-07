@@ -160,6 +160,10 @@ const TOKENS = `/* Guren UI — design tokens
 
 ${FONT_FACES}
 :root {
+  /* Paired with the .dark block below: the UA chrome (scrollbars, native
+     controls, Chrome's autofill wash) follows the class, not the OS. */
+  color-scheme: light;
+
   --g-font-sans: 'Noto Sans JP', sans-serif;
   --g-font-mono: 'JetBrains Mono', monospace;
 
@@ -206,6 +210,8 @@ ${FONT_FACES}
 }
 
 :root.dark, .dark {
+  color-scheme: dark;
+
   --g-page: ${C.dPage};
   --g-panel: ${C.dPanel};
   --g-raised: ${C.dRaised};
