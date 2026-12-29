@@ -27,8 +27,10 @@ rules pointing at nothing.
 | Path | What it is |
 | --- | --- |
 | `build.ts` | The whole system. Tokens, the component kit, every card. |
+| `claude.ts` | The same system in the layout the claude.ai Design System page reads. |
 | `fonts/` | Vendored woff2 + the OFL licence texts. |
-| `dist/` | Generated. This is what gets uploaded. |
+| `dist/` | Generated. Standalone cards and the two stylesheets. |
+| `dist-claude/` | Generated, not committed. This is what gets uploaded. |
 | `dist/README.md` | The design system's own documentation, generated too. |
 
 Each preview is standalone — the tokens and component classes are inlined into
@@ -76,10 +78,19 @@ Decisions worth knowing before changing anything:
 
 ## Publishing
 
-The bundle is pushed to a Claude Design system project (`Guren UI`) with the
-DesignSync tool: finalize a plan over `dist/`, then write the files. Fonts
-also need registering through the pane's own **Upload fonts** control —
-writing them into `fonts/` does not populate the pane's font registry.
+The `Guren UI` design system on claude.ai holds the files of
+`dist-claude/project/`, at the same paths. Never upload `dist/` there: its flat
+layout is the one the system was moved out of.
+
+That page can be edited by hand, and a build knows nothing of those edits. So
+before an upload, compare the page's files with the last build. Carry any
+difference back into `build.ts`, build again, and upload only the files that
+changed. `project/design-system.json` (the page's own index), `project/api/` and
+`project/archived/` are not built here: leave them as they are.
+
+`tokens.json` is the source of every value on that page. The dark values appear
+once more in `components/bundle.css`, for the `.dark` class; the build writes
+both, a hand edit on the page changes only the first.
 
 ## License
 
